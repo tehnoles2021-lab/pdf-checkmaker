@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Товарный чек № {{ check_no }}</title>
+<style>
+    /* Поддержка кириллицы: DejaVu Sans идёт в комплекте с GTK3 Runtime */
+    @page {
+        size: A5;
+        margin: 1.5cm;
+    }
+    body {
+        font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+        font-size: 11pt;
+        color: #1a1a1a;
+    }
+    h1 {
+        font-size: 16pt;
+        text-align: center;
+        margin: 0 0 4pt 0;
+    }
+    .meta {
+        text-align: center;
+        color: #555;
+        margin-bottom: 12pt;
+        font-size: 10pt;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 auto;
+        table-layout: fixed;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    th, td {
+        border: 1pt solid #333;
+        padding: 6pt 8pt;
+        text-align: left;
+    }
+    th {
+        background: #f0f0f0;
+        font-weight: bold;
+    }
+    td.num, th.num {
+        text-align: right;
+    }
+    td.wide {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .total td {
+        font-weight: bold;
+        background: #f8f8f8;
+    }
+    .footer {
+        margin-top: 14pt;
+        font-size: 9pt;
+        color: #777;
+        text-align: left;
+    }
+    .signature {
+        margin-top: 24pt;
+        font-size: 10pt;
+    }
+    .signature .line {
+        display: inline-block;
+        border-bottom: 1pt dotted #333;
+        min-width: 180pt;
+    }
+</style>
+</head>
+<body>
+    <h1>Товарный чек № {{ check_no }}</h1>
+    <p class="meta">Дата: {{ date }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="wide">Товар</th>
+                <th class="num">Цена, ₽</th>
+                <th class="num">Кол-во</th>
+                <th class="num">Сумма, ₽</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="wide">{{ product }}</td>
+                <td class="num">{{ "%.2f"|format(price) }}</td>
+                <td class="num">{{ "%.0f"|format(qty) }}</td>
+                <td class="num">{{ "%.2f"|format(price * qty) }}</td>
+            </tr>
+            <tr class="total">
+                <td class="wide">ИТОГО</td>
+                <td class="num" colspan="3">{{ "%.2f"|format(price * qty) }} ₽</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Документ сгенерирован автоматически: pdf-checkmaker (HTML-шаблон → WeasyPrint → PDF).
+    </div>
+
+    <div class="signature">
+        Подпись продавца:&nbsp;<span class="line"></span>
+    </div>
+</body>
+</html>
